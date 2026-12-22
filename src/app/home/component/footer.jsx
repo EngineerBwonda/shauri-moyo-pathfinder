@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -222,7 +223,15 @@ function LinkColumn({ heading, links, colIndex }) {
 // ─── Main Footer ──────────────────────────────────────────────────────────────
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(null);
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setYear(new Date().getFullYear());
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   return (
     <footer

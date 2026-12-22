@@ -96,7 +96,7 @@ export default function Navbar() {
             </div>
 
             <ul className={styles.navList}>
-              {navLinks.map((link) => (
+              {navLinks.map((link, index) => (
                 <li key={link.href} className={styles.navItem}>
                   <Link
                     href={link.href}
@@ -104,7 +104,9 @@ export default function Navbar() {
                       isActive(link.href) ? styles.active : ""
                     }`}
                   >
-                    <span className={styles.navNumber}>{link.short}</span>
+                    <span className={styles.navNumber}>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
 
                     <span className={styles.navText}>{link.label}</span>
 
