@@ -1,0 +1,35 @@
+:root {
+  --primary-dark: #154632;
+  --primary-green: #1e6a4b;
+  --primary-light: #e8f2ee;
+  --accent-gold: #cba155;
+  --bg-color: #f7f9f8;
+  --text-dark: #333333;
+  --text-muted: #777777;
+  --border-color: #e2e8e4;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}

@@ -1,0 +1,128 @@
+.header {
+  background-color: #fff;
+  height: 72px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+}
+.searchBar {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-color);
+  border-radius: 20px;
+  padding: 8px 16px;
+  width: 400px;
+  min-width: 0;
+}
+.searchBar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  margin-left: 8px;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+}
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.notificationBtn {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+.notificationBadge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background-color: #e74c3c;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.userAvatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.userRole {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .header {
+    height: auto;
+    min-height: 72px;
+    padding: 12px 24px 12px 72px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .searchBar {
+    width: auto;
+    flex: 1 1 280px;
+  }
+
+  .headerRight {
+    flex: 0 0 auto;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .headerRight {
+    gap: 12px;
+  }
+
+  .userProfile {
+    gap: 8px;
+  }
+
+  .userAvatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .userInfo {
+    display: none;
+  }
+}

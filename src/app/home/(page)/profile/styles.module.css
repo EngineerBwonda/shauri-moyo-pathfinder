@@ -1,0 +1,71 @@
+.page {
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 3rem 0 5rem;
+  color: #17231b;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #39734b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.header p:last-child {
+  margin: 0.75rem 0 0;
+  color: #5b665e;
+}
+
+.sections {
+  display: grid;
+  gap: 1rem;
+}
+
+.section {
+  padding: 1.5rem;
+  border: 1px solid #e0e8e1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(23 35 27 / 5%);
+}
+
+.section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.field dt {
+  color: #667169;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.field dd {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.state {
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 3rem 0;
+}

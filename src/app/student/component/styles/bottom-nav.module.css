@@ -1,0 +1,129 @@
+.bottomNav {
+  display: none;
+  /* padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px)); */
+}
+
+/* Back link for subpages */
+.backLink {
+  display: none; /* hidden by default, shown on mobile subpages */
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 50;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-dark);
+  box-shadow: 0 2px 8px rgb(16 77 50 / 8%);
+}
+
+/* FAB Panel */
+.fabPanel {
+  position: fixed;
+  bottom: 90px; /* above the bottom nav */
+  right: 20px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(16 77 50 / 15%);
+  animation: fadeInUp 0.2s ease;
+}
+
+.fabPanelItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-dark);
+  transition: background-color 0.2s ease;
+}
+
+.fabPanelItem:hover {
+  background: var(--primary-light);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE ONLY */
+@media (max-width: 768px) {
+  .bottomNav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: #fff;
+    border-top: 1px solid var(--border-color);
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px max(8px, env(safe-area-inset-left, 0px))
+      calc(12px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -2px 8px rgb(16 77 50 / 6%);
+  }
+
+  .navItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .navItem.active {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+  }
+
+  .fab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgb(16 77 50 / 30%);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    margin-bottom: 4px;
+  }
+
+  .fab:hover {
+    transform: scale(1.05);
+  }
+
+  /* Show back link on subpages only */
+  .backLink {
+    display: inline-block;
+  }
+}

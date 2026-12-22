@@ -1,0 +1,347 @@
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+.sectionSubtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+.viewAllBtn {
+  background: none;
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.2s;
+}
+.viewAllBtn:hover {
+  background-color: var(--bg-color);
+}
+
+.heroBanner {
+  background:
+    linear-gradient(to right, rgba(21, 70, 50, 0.95), rgba(21, 70, 50, 0.4)),
+    url("https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80");
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  padding: 40px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.heroTag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+  display: block;
+}
+.heroTitle {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.heroDesc {
+  font-size: 14px;
+  max-width: 400px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+.heroBtn {
+  background-color: #fff;
+  color: var(--primary-dark);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.heroArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+.heroArrowLeft {
+  left: 16px;
+}
+.heroArrowRight {
+  right: 16px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.statCard {
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+}
+.statIconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.statValue {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+.statLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.courseCard {
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.courseImage {
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.courseBadge {
+  position: absolute;
+  bottom: -10px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.badgeProgress {
+  color: var(--primary-green);
+  border: 1px solid var(--primary-green);
+}
+.badgeNotStarted {
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+.courseBody {
+  padding: 20px 16px 16px;
+}
+.courseTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.courseDesc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 16px;
+  height: 34px;
+  overflow: hidden;
+}
+.progressBar {
+  height: 4px;
+  background-color: var(--bg-color);
+  border-radius: 2px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.progressFill {
+  height: 100%;
+  background-color: var(--primary-green);
+  border-radius: 2px;
+}
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.courseMeta {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.courseMeta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+.customTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+.customTable th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+.customTable td {
+  padding: 16px 8px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color);
+}
+.customTable tr:last-child td {
+  border-bottom: none;
+}
+.statusBadge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.statusPending {
+  background-color: #fcebb6;
+  color: #b78a12;
+}
+.statusProgress {
+  background-color: #d8f0e5;
+  color: var(--primary-green);
+}
+.statusNotStarted {
+  background-color: #eaeaea;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .heroTitle {
+    font-size: clamp(24px, 6vw, 30px);
+    line-height: 1.2;
+  }
+
+  .heroDesc {
+    margin-bottom: 18px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sectionTitle {
+    font-size: 18px;
+  }
+
+  .sectionSubtitle {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .statCard {
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .statValue {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .viewAllBtn {
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .customTable {
+    table-layout: fixed;
+  }
+
+  .customTable th,
+  .customTable td {
+    padding: 10px 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .customTable th {
+    font-size: 11px;
+  }
+
+  .customTable td {
+    font-size: 12px;
+  }
+
+  .statusBadge {
+    display: inline-block;
+    padding: 4px 6px;
+    text-align: center;
+  }
+}

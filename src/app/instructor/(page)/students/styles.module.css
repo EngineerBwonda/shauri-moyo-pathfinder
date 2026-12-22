@@ -1,0 +1,439 @@
+/* =====================================================
+   BASE
+===================================================== */
+.page {
+  min-height: 100vh;
+  background: #f7f8f6;
+  color: #17251c;
+}
+
+.loadingPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  color: #4a5a50;
+  font-size: 13px;
+  background: #f7f8f6;
+}
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: #fff;
+  border-bottom: 1px solid #e6ece8;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #173522;
+}
+
+.logoMark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e5f1e8;
+  color: #245b38;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.brand strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+.brand span {
+  display: block;
+  margin-top: 2px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #7b877f;
+}
+
+.topActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid #dce4de;
+  border-radius: 9px;
+  background: #fff;
+  color: #34443a;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ghostBtn:hover {
+  border-color: #347a4c;
+  color: #245b38;
+}
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pageHeader h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: #718078;
+  font-size: 13px;
+  max-width: 580px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #dce4de;
+  border-radius: 10px;
+  background: #fff;
+  color: #8a9890;
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: #1c2921;
+  width: 200px;
+  font-family: inherit;
+}
+
+.filterBox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #dce4de;
+  border-radius: 10px;
+  background: #fff;
+  color: #8a9890;
+}
+
+.filterBox select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: #1c2921;
+  font-family: inherit;
+}
+
+/* =====================================================
+   ALERTS
+===================================================== */
+.errorAlert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #f5c6cb;
+  border-radius: 10px;
+  background: #fdecea;
+  color: #b71c1c;
+  font-size: 13px;
+}
+
+/* =====================================================
+   SUMMARY BAR
+===================================================== */
+.summaryBar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  border: 1px solid #e6ece8;
+  border-radius: 12px;
+  background: #fbfcfb;
+}
+
+.summaryItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #245b38;
+  font-size: 12.5px;
+}
+
+.summaryItem strong {
+  color: #17251c;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.summaryItem span {
+  color: #4a5a50;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 60px 24px;
+  border: 1px dashed #dce4de;
+  border-radius: 16px;
+  background: #fbfcfb;
+  color: #6d7c73;
+  text-align: center;
+}
+
+.emptyState h2 {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #17251c;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =====================================================
+   TABLE
+===================================================== */
+.tableWrap {
+  border: 1px solid #e6ece8;
+  border-radius: 14px;
+  background: #fff;
+  overflow: auto;
+  box-shadow: 0 1px 2px rgba(20, 60, 40, 0.03);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 900px; /* keeps columns readable, scrolls on narrow screens */
+}
+
+.table thead {
+  background: #f7faf8;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.table th {
+  padding: 12px 14px;
+  text-align: left;
+  color: #4a5a50;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.sortableTh {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortableTh:hover {
+  color: #245b38;
+}
+
+.thInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sortIcon {
+  color: #245b38;
+  display: inline-flex;
+  align-items: center;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #eef2ef;
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: #f7faf8;
+}
+
+.table td {
+  padding: 12px 14px;
+  color: #34443a;
+  vertical-align: middle;
+}
+
+/* ---------- Name cell (avatar + name) ---------- */
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #245b38, #1c4b2d);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.nameText {
+  font-weight: 600;
+  color: #17251c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Cells ---------- */
+.classTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: #eef6f0;
+  color: #245b38;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cellValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #34443a;
+  white-space: nowrap;
+}
+
+.cellLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #245b38;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cellLink:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  color: #b0b8b3;
+}
+
+/* =====================================================
+   SPINNER
+===================================================== */
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #c8e6c9;
+  border-top-color: #245b38;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 720px) {
+  .topbar {
+    padding: 14px 18px;
+  }
+
+  .container {
+    padding: 22px 16px 48px;
+  }
+
+  .pageHeader h1 {
+    font-size: 22px;
+  }
+
+  .searchBox input {
+    width: 140px;
+  }
+
+  .table {
+    min-width: 800px;
+  }
+}

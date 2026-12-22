@@ -1,0 +1,196 @@
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.announcementList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.announcementItem {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.announcementItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.announcementIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.announcementContent h6 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+.announcementContent p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+}
+.announcementDate {
+  font-size: 10px;
+  color: #aaa;
+}
+
+.quickLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: var(--bg-color);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.quickLink:hover {
+  background-color: var(--primary-light);
+}
+.quickLinkLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quoteCard {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.8),
+      rgba(255, 255, 255, 0.9)
+    ),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80");
+  background-size: cover;
+  background-position: center;
+  padding: 40px 24px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+.quoteText {
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.quoteAuthor {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.continueCard {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.continueImage {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background-image: url("https://images.unsplash.com/photo-1504052434569-70ad5836ab65?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80");
+  background-size: cover;
+  background-position: center;
+}
+.continueInfo h6 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+.continueInfo p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 8px 0;
+}
+.progressBar {
+  height: 4px;
+  background-color: var(--bg-color);
+  border-radius: 2px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.progressFill {
+  height: 100%;
+  background-color: var(--primary-green);
+  border-radius: 2px;
+}
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.continueBtn {
+  width: 100%;
+  background-color: var(--primary-dark);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .quickLink {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .quickLinkLeft {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .continueInfo {
+    min-width: 0;
+  }
+
+  .continueInfo p {
+    line-height: 1.4;
+  }
+}
