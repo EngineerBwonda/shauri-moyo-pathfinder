@@ -32,6 +32,7 @@ export default function StudentEventsPage() {
   const [error, setError] = useState("");
   const [registration, setRegistration] = useState(null);
   const [events, setEvents] = useState([]);
+  const [now, setNow] = useState(null);
   const [query, setQuery] = useState("");
   const [viewing, setViewing] = useState(null);
 
@@ -77,6 +78,7 @@ export default function StudentEventsPage() {
         if (eErr) setError(eErr.message);
         if (cancelled) return;
         setEvents(list || []);
+        setNow(Date.now());
       } catch (err) {
         console.error(err);
         setError("Unable to load events.");
@@ -94,13 +96,18 @@ export default function StudentEventsPage() {
     router.replace("/pages/loginc");
   };
 
-  const now = new Date();
   const upcoming = useMemo(
-    () => events.filter((e) => new Date(e.starts_at) >= now),
+    () =>
+      now === null
+        ? []
+        : events.filter((e) => Date.parse(e.starts_at) >= now),
     [events, now],
   );
   const past = useMemo(
-    () => events.filter((e) => new Date(e.starts_at) < now),
+    () =>
+      now === null
+        ? []
+        : events.filter((e) => Date.parse(e.starts_at) < now),
     [events, now],
   );
 
