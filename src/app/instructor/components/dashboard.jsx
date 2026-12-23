@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   Play,
   Award,
+  X,
 } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "../../supabase/client";
@@ -22,11 +23,16 @@ import styles from "./styles/dashboard.module.css";
 export default function Dashboard() {
   const supabase = useMemo(() => createClient(), []);
   const [instructorName, setInstructorName] = useState("Instructor");
+  const [courses, setCourses] = useState([]);
+  const [coursesLoading, setCoursesLoading] = useState(true);
+  const [assignments, setAssignments] = useState([]);
+  const [assignmentsLoading, setAssignmentsLoading] = useState(true);
+  const [selectedAssignment, setSelectedAssignment] = useState(null);
 
   useEffect(() => {
     let active = true;
 
-    async function loadInstructorName() {
+    async function loadDashboardData() {
       const { data: authData, error: authError } =
         await supabase.auth.getUser();
 
@@ -34,22 +40,32 @@ export default function Dashboard() {
 
       if (authError) {
         console.error("Unable to load instructor greeting:", authError);
+        setCoursesLoading(false);
+        setAssignmentsLoading(false);
         return;
       }
 
       const user = authData.user;
-      if (!user) return;
+      if (!user) {
+        setCoursesLoading(false);
+        setAssignmentsLoading(false);
+        return;
+      }
 
-      const { data: instructor, error: instructorError } = await supabase
-        .from("instructors")
-        .select("full_name")
-        .eq("user_id", user.id)
-        .maybeSingle();
+      const { data: instructor, error: instructorError } =
+        await supabase
+          .from("instructors")
+          .select("id, full_name")
+          .eq("user_id", user.id)
+          .maybeSingle();
 
       if (!active) return;
 
       if (instructorError) {
         console.error("Unable to load instructor name:", instructorError);
+        setCoursesLoading(false);
+        setAssignmentsLoading(false);
+        return;
       }
 
       setInstructorName(
@@ -58,10 +74,58 @@ export default function Dashboard() {
           user.email?.split("@")[0] ||
           "Instructor",
       );
+
+      if (!instructor) {
+        setCoursesLoading(false);
+        setAssignmentsLoading(false);
+        return;
+      }
+
+      const { data: instructorCourses, error: coursesError } = await supabase
+        .from("view_instructor_courses")
+        .select("*")
+        .eq("instructor_id", instructor.id)
+        .order("created_at", { ascending: false });
+
+      if (!active) return;
+
+      if (coursesError) {
+        console.error("Unable to load instructor courses:", coursesError);
+        setCourses([]);
+      } else {
+        setCourses(instructorCourses || []);
+      }
+
+      const { data: instructorAssignments, error: assignmentsError } =
+        await supabase
+          .from("view_instructor_assignments")
+          .select("*")
+          .eq("instructor_id", instructor.id)
+          .eq("is_published", true)
+          .order("created_at", { ascending: false });
+
+      if (!active) return;
+
+      if (assignmentsError) {
+        console.error(
+          "Unable to load instructor assignments:",
+          assignmentsError,
+        );
+        setAssignments([]);
+      } else {
+        setAssignments(instructorAssignments || []);
+      }
+
+      setCoursesLoading(false);
+      setAssignmentsLoading(false);
     }
 
-    loadInstructorName().catch((error) => {
-      console.error("Unable to load instructor greeting:", error);
+    loadDashboardData().catch((error) => {
+      console.error("Unable to load instructor dashboard:", error);
+      if (active) {
+        setCoursesLoading(false);
+        setAssignmentsLoading(false);
+      }
     });
 
     return () => {
@@ -88,13 +152,19 @@ export default function Dashboard() {
           <button className={`${styles.heroArrow} ${styles.heroArrowLeft}`}>
             <ChevronLeft size={20} />
           </button>
-          <span className={styles.heroTag}>Featured Course</span>
-          <h2 className={styles.heroTitle}>Outdoor Skills</h2>
+          <span className={styles.heroTag}>
+            {courses[0]?.is_published ? "Published Course" : "Featured Course"}
+          </span>
+          <h2 className={styles.heroTitle}>
+            {courses[0]?.title || (coursesLoading ? "Loading courses..." : "No courses yet")}
+          </h2>
           <p className={styles.heroDesc}>
-            Build essential outdoor skills for camping, hiking, and survival.
+            {courses[0]?.description ||
+              "Create a course for your class to get started."}
           </p>
-          <Link href="/instructor/pages/my-courses" className={styles.heroBtn}>
-            View Course <ChevronRight size={16} />
+          <Link href="/instructor/my-courses" className={styles.heroBtn}>
+            {courses[0] ? "View Course" : "Create Course"}{" "}
+            <ChevronRight size={16} />
           </Link>
           <button className={`${styles.heroArrow} ${styles.heroArrowRight}`}>
             <ChevronRight size={20} />
@@ -108,8 +178,8 @@ export default function Dashboard() {
               <BookOpen size={20} />
             </div>
             <p className={styles.kpiLabel}>My Courses</p>
-            <h3 className={styles.kpiValue}>4</h3>
-            <span className={styles.kpiSub}>Enrolled</span>
+            <h3 className={styles.kpiValue}>{coursesLoading ? "…" : courses.length}</h3>
+            <span className={styles.kpiSub}>Created</span>
           </div>
           <div className={styles.kpiCard}>
             <div className={styles.kpiIcon}>
@@ -124,9 +194,11 @@ export default function Dashboard() {
             <div className={styles.kpiIcon}>
               <FileText size={20} />
             </div>
-            <p className={styles.kpiLabel}>Pending Assignments</p>
-            <h3 className={styles.kpiValue}>3</h3>
-            <span className={styles.kpiSub}>Due soon</span>
+            <p className={styles.kpiLabel}>Assignments</p>
+            <h3 className={styles.kpiValue}>
+              {assignmentsLoading ? "…" : assignments.length}
+            </h3>
+            <span className={styles.kpiSub}>Posted</span>
           </div>
           <div className={styles.kpiCard}>
             <div className={styles.kpiIcon}>
@@ -146,46 +218,23 @@ export default function Dashboard() {
               Continue where you left off
             </p>
           </div>
-          <Link href="/instructor/pages/my-courses" className={styles.viewAll}>
+          <Link href="/instructor/my-courses" className={styles.viewAll}>
             View All Courses <ChevronRight size={14} />
           </Link>
         </div>
 
         <div className={styles.courseGrid}>
-          <CourseCard
-            title="Spiritual Growth"
-            desc="Build a deeper relationship with God through His Word and prayer."
-            progress={67}
-            img="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-            lessons={8}
-            assignments={2}
-          />
-          <CourseCard
-            title="Outdoor Skills"
-            desc="Learn essential outdoor skills for camping, hiking, and survival."
-            progress={50}
-            img="https://images.unsplash.com/photo-1501555088652-021faa106b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-            lessons={10}
-            assignments={1}
-          />
-          <CourseCard
-            title="Community Service"
-            desc="Make a difference in your community through service and kindness."
-            progress={0}
-            img="https://images.unsplash.com/photo-1593113589914-07599018dd2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-            lessons={6}
-            assignments={1}
-            notStarted
-          />
-          <CourseCard
-            title="Leadership"
-            desc="Develop your leadership skills and learn to serve with confidence."
-            progress={0}
-            img="https://images.unsplash.com/photo-1502481851512-e9e2529bfbf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-            lessons={8}
-            assignments={0}
-            notStarted
-          />
+          {coursesLoading ? (
+            <p className={styles.courseEmpty}>Loading your courses...</p>
+          ) : courses.length === 0 ? (
+            <Link href="/instructor/my-courses" className={styles.courseEmpty}>
+              No courses yet. Create your first course.
+            </Link>
+          ) : (
+            courses.slice(0, 4).map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))
+          )}
         </div>
 
         {/* Assignments */}
@@ -195,7 +244,7 @@ export default function Dashboard() {
               <FileText size={18} /> Upcoming Assignments
             </h3>
             <Link
-              href="/instructor/pages/assignements"
+              href="/instructor/assignment"
               className={styles.viewAll}
             >
               View All <ChevronRight size={14} />
@@ -206,43 +255,62 @@ export default function Dashboard() {
               <tr>
                 <th>Title</th>
                 <th>Course</th>
+                <th>Posted</th>
                 <th>Due Date</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Community Service Report</td>
-                <td>Community Service</td>
-                <td>Apr 25, 2025</td>
-                <td>
-                  <span className={styles.badgePending}>Pending</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Outdoor Skills Quiz</td>
-                <td>Outdoor Skills</td>
-                <td>Apr 28, 2025</td>
-                <td>
-                  <span className={styles.badgePending}>Pending</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Bible Study Reflection</td>
-                <td>Spiritual Growth</td>
-                <td>May 2, 2025</td>
-                <td>
-                  <span className={styles.badgeProgress}>In Progress</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Leadership Journal</td>
-                <td>Leadership</td>
-                <td>May 5, 2025</td>
-                <td>
-                  <span className={styles.badgeNotStarted}>Not Started</span>
-                </td>
-              </tr>
+              {assignmentsLoading ? (
+                <tr>
+                  <td colSpan={5}>Loading assignments...</td>
+                </tr>
+              ) : assignments.length === 0 ? (
+                <tr>
+                  <td colSpan={5}>
+                    <Link
+                      href="/instructor/assignment"
+                      className={styles.assignmentEmptyLink}
+                    >
+                      No assignments yet. Create one.
+                    </Link>
+                  </td>
+                </tr>
+              ) : (
+                assignments.slice(0, 5).map((assignment) => {
+                  const status = getAssignmentStatus(assignment);
+
+                  return (
+                    <tr key={assignment.id}>
+                      <td>
+                        <button
+                          type="button"
+                          className={styles.assignmentTitleButton}
+                          onClick={() => setSelectedAssignment(assignment)}
+                        >
+                          {assignment.title}
+                        </button>
+                      </td>
+                      <td>{assignment.class_name || "All classes"}</td>
+                      <td>{formatPostedDate(assignment.created_at)}</td>
+                      <td>{formatDueDate(assignment.due_at)}</td>
+                      <td>
+                        <span
+                          className={
+                            status === "Published"
+                              ? styles.badgeProgress
+                              : status === "Closed"
+                                ? styles.badgeNotStarted
+                                : styles.badgePending
+                          }
+                        >
+                          {status}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
@@ -300,7 +368,7 @@ export default function Dashboard() {
             </h3>
           </div>
           <Link
-            href="/instructor/pages/my-courses"
+            href="/instructor/my-courses"
             className={styles.quickLink}
           >
             <div>
@@ -309,7 +377,7 @@ export default function Dashboard() {
             <ChevronRight size={16} />
           </Link>
           <Link
-            href="/instructor/pages/assignements"
+            href="/instructor/assignment"
             className={styles.quickLink}
           >
             <div>
@@ -344,72 +412,197 @@ export default function Dashboard() {
             </h3>
           </div>
           <div className={styles.continueCard}>
-            <div className={styles.continueImage}></div>
+            <div
+              className={styles.continueImage}
+              style={
+                courses[0]?.cover_url
+                  ? { backgroundImage: `url("${courses[0].cover_url}")` }
+                  : undefined
+              }
+            ></div>
             <div className={styles.continueInfo}>
-              <h6>Spiritual Growth</h6>
-              <p>Lesson 3: Prayer and Daily Devotion</p>
+              <h6>{courses[0]?.title || "No course selected"}</h6>
+              <p>{courses[0]?.class_name || "Create a course to get started"}</p>
               <div className={styles.progressRow}>
                 <div className={styles.progressBar}>
                   <div
                     className={styles.progressFill}
-                    style={{ width: "67%" }}
+                    style={{ width: courses[0] ? "100%" : "0%" }}
                   ></div>
                 </div>
-                <span>67%</span>
+                <span>{courses[0]?.is_published ? "Published" : "Draft"}</span>
               </div>
             </div>
           </div>
           <button className={styles.continueBtn}>Continue</button>
         </div>
       </div>
+
+      {selectedAssignment && (
+        <AssignmentModal
+          assignment={selectedAssignment}
+          onClose={() => setSelectedAssignment(null)}
+        />
+      )}
     </div>
   );
 }
 
 // Sub-components to keep the main file clean
-function CourseCard({
-  title,
-  desc,
-  progress,
-  img,
-  lessons,
-  assignments,
-  notStarted,
-}) {
+function formatPostedDate(value) {
+  if (!value) return "Unknown";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Unknown";
+
+  return date.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function formatDueDate(value) {
+  if (!value) return "No due date";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "No due date";
+
+  return date.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function getAssignmentStatus(assignment) {
+  if (!assignment.is_published) return "Draft";
+
+  if (assignment.due_at) {
+    const dueDate = new Date(assignment.due_at);
+    if (!Number.isNaN(dueDate.getTime()) && dueDate.getTime() < Date.now()) {
+      return "Closed";
+    }
+  }
+
+  return "Published";
+}
+
+function AssignmentModal({ assignment, onClose }) {
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  const status = getAssignmentStatus(assignment);
+
   return (
-    <div className={styles.courseCard}>
+    <div
+      className={styles.assignmentModalBackdrop}
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className={styles.assignmentModal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="assignment-modal-title"
+      >
+        <div className={styles.assignmentModalHeader}>
+          <div>
+            <span className={styles.assignmentModalClass}>
+              {assignment.class_name || "All classes"}
+            </span>
+            <h2 id="assignment-modal-title">{assignment.title}</h2>
+          </div>
+          <button
+            type="button"
+            className={styles.assignmentModalClose}
+            onClick={onClose}
+            aria-label="Close assignment"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className={styles.assignmentModalMeta}>
+          <span>Due: {formatDueDate(assignment.due_at)}</span>
+          <span
+            className={
+              status === "Closed"
+                ? styles.badgeNotStarted
+                : styles.badgeProgress
+            }
+          >
+            {status}
+          </span>
+        </div>
+
+        {assignment.instructions && (
+          <div className={styles.assignmentModalInstructions}>
+            <h3>Instructions</h3>
+            <p>{assignment.instructions}</p>
+          </div>
+        )}
+
+        {assignment.attachment_url && (
+          <a
+            href={assignment.attachment_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.assignmentAttachment}
+          >
+            <FileText size={16} /> Open assignment attachment
+          </a>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function CourseCard({ course }) {
+  return (
+    <Link href="/instructor/my-courses" className={styles.courseCard}>
       <div
         className={styles.courseImage}
-        style={{ backgroundImage: `url('${img}')` }}
+        style={
+          course.cover_url
+            ? { backgroundImage: `url("${course.cover_url}")` }
+            : undefined
+        }
       >
         <span
-          className={`${styles.courseBadge} ${notStarted ? styles.badgeNotStarted : styles.badgeProgress}`}
+          className={`${styles.courseBadge} ${
+            course.is_published ? styles.badgeProgress : styles.badgeNotStarted
+          }`}
         >
-          {notStarted ? "Not Started" : "In Progress"}
+          {course.is_published ? "Published" : "Draft"}
         </span>
       </div>
       <div className={styles.courseBody}>
-        <h4 className={styles.courseTitle}>{title}</h4>
-        <p className={styles.courseDesc}>{desc}</p>
-        <div className={styles.progressRow}>
-          <div className={styles.progressBar}>
-            <div
-              className={styles.progressFill}
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-          <span>{progress}%</span>
-        </div>
+        <h4 className={styles.courseTitle}>{course.title}</h4>
+        <p className={styles.courseDesc}>{course.description}</p>
         <div className={styles.courseMeta}>
           <span>
-            <BookOpen size={12} /> {lessons} Lessons
+            <BookOpen size={12} /> {course.class_name || "All classes"}
           </span>
           <span>
-            <FileText size={12} /> {assignments} Assignments
+            <FileText size={12} /> {course.attachment_count || 0} PDFs
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

@@ -1,3 +1,6 @@
+ "use client";
+
+import { useEffect, useMemo, useState } from "react";
 import {
   Award,
   BookOpen,
@@ -7,30 +10,71 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import PublishedCourseGrid from "./published-course-grid";
+import { createClient } from "../../supabase/client";
 import styles from "./styles/leftColumn.module.css";
 
-const assignments = [
-  {
-    title: "Community Service Report",
-    course: "Community Service",
-    due: "Apr 25, 2025",
-    status: "Pending",
-  },
-  {
-    title: "Outdoor Skills Quiz",
-    course: "Outdoor Skills",
-    due: "Apr 28, 2025",
-    status: "Pending",
-  },
-  {
-    title: "Bible Study Reflection",
-    course: "Spiritual Growth",
-    due: "May 2, 2025",
-    status: "In Progress",
-  },
-];
-
 export default function LeftColumn() {
+  const supabase = useMemo(() => createClient(), []);
+  const [assignments, setAssignments] = useState([]);
+  const [assignmentsLoading, setAssignmentsLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadAssignments() {
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+      if (!active) return;
+
+      if (authError || !authData.user) {
+        setAssignmentsLoading(false);
+        return;
+      }
+
+      const { data: registration, error: registrationError } = await supabase
+        .from("registrations")
+        .select("id")
+        .eq("user_id", authData.user.id)
+        .maybeSingle();
+
+      if (!active) return;
+
+      if (registrationError || !registration) {
+        setAssignments([]);
+        setAssignmentsLoading(false);
+        return;
+      }
+
+      const { data: classAssignments, error: assignmentsError } =
+        await supabase
+          .from("view_registration_assignments")
+          .select("*")
+          .eq("registration_id", registration.id)
+          .order("due_at", { ascending: true })
+          .order("created_at", { ascending: false });
+
+      if (!active) return;
+
+      if (assignmentsError) {
+        console.error("Unable to load student assignments:", assignmentsError);
+        setAssignments([]);
+      } else {
+        setAssignments(classAssignments || []);
+      }
+      setAssignmentsLoading(false);
+    }
+
+    loadAssignments().catch((error) => {
+      console.error("Unable to load student dashboard:", error);
+      if (active) setAssignmentsLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [supabase]);
+
   return (
     <div>
       <section className={styles.heroBanner}>
@@ -107,7 +151,7 @@ export default function LeftColumn() {
             </p>
           </div>
           <Link
-            href="/componentc/pages/assignment"
+            href="/student/assignment"
             className={styles.viewAllBtn}
           >
             View all <ChevronRight size={14} />
@@ -124,28 +168,79 @@ export default function LeftColumn() {
               </tr>
             </thead>
             <tbody>
-              {assignments.map((assignment) => (
-                <tr key={assignment.title}>
-                  <td>{assignment.title}</td>
-                  <td>{assignment.course}</td>
-                  <td>{assignment.due}</td>
-                  <td>
-                    <span
-                      className={`${styles.statusBadge} ${
-                        assignment.status === "In Progress"
-                          ? styles.statusProgress
-                          : styles.statusPending
-                      }`}
-                    >
-                      {assignment.status}
-                    </span>
+              {assignmentsLoading ? (
+                <tr>
+                  <td colSpan={4}>Loading assignments...</td>
+                </tr>
+              ) : assignments.length === 0 ? (
+                <tr>
+                  <td colSpan={4}>
+                    No assignments have been posted for your class.
                   </td>
                 </tr>
-              ))}
+              ) : (
+                assignments.slice(0, 5).map((assignment) => {
+                  const status = getAssignmentStatus(assignment);
+
+                  return (
+                    <tr key={assignment.id}>
+                      <td>
+                        <Link
+                          href="/student/assignment"
+                          className={styles.assignmentTitleLink}
+                        >
+                          {assignment.title}
+                        </Link>
+                      </td>
+                      <td>
+                        {assignment.class_name ||
+                          assignment.course_title ||
+                          "Your class"}
+                      </td>
+                      <td>{formatDueDate(assignment.due_at)}</td>
+                      <td>
+                        <span
+                          className={`${styles.statusBadge} ${
+                            status === "Closed"
+                              ? styles.statusPending
+                              : styles.statusProgress
+                          }`}
+                        >
+                          {status}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
       </div>
     </div>
   );
+}
+
+function formatDueDate(value) {
+  if (!value) return "No due date";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "No due date";
+
+  return date.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function getAssignmentStatus(assignment) {
+  if (!assignment.due_at) return "Published";
+
+  const dueDate = new Date(assignment.due_at);
+  if (!Number.isNaN(dueDate.getTime()) && dueDate.getTime() < Date.now()) {
+    return "Closed";
+  }
+
+  return "Upcoming";
 }

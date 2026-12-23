@@ -36,17 +36,18 @@ import RichEditor from "./RichEditor";
 import styles from "./styles.module.css";
 
 function iconForType(type = "") {
-  if (type.startsWith("audio/")) return Music;
-  if (type.startsWith("video/")) return Video;
-  if (type.startsWith("image/")) return ImageIcon;
-  if (type.includes("pdf")) return FileText;
+  const fileType = typeof type === "string" ? type : "";
+  if (fileType.startsWith("audio/")) return <Music size={28} />;
+  if (fileType.startsWith("video/")) return <Video size={28} />;
+  if (fileType.startsWith("image/")) return <ImageIcon size={28} />;
+  if (fileType.includes("pdf")) return <FileText size={28} />;
   if (
-    type.includes("zip") ||
-    type.includes("compressed") ||
-    type.includes("tar")
+    fileType.includes("zip") ||
+    fileType.includes("compressed") ||
+    fileType.includes("tar")
   )
-    return FileArchive;
-  return FileText;
+    return <FileArchive size={28} />;
+  return <FileText size={28} />;
 }
 
 function prettyBytes(n) {
@@ -273,7 +274,7 @@ export default function InstructorResourcesPage() {
         ) : (
           <div className={styles.grid}>
             {filtered.map((r) => {
-              const Icon = iconForType(r.file_type);
+              const icon = iconForType(r.file_type);
               return (
                 <article key={r.id} className={styles.card}>
                   <div className={styles.cardThumb}>
@@ -281,7 +282,7 @@ export default function InstructorResourcesPage() {
                       <img src={r.thumbnail_url} alt="" />
                     ) : (
                       <div className={styles.cardThumbFallback}>
-                        <Icon size={28} />
+                        {icon}
                       </div>
                     )}
                   </div>
@@ -444,11 +445,14 @@ function ResourceFormModal({
   const update = (k, v) => setForm((p) => ({ ...p, [k]: v }));
 
   useEffect(() => {
-    if (!thumbFile) return setThumbPreviewUrl("");
-    const url = URL.createObjectURL(thumbFile);
-    setThumbPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [thumbFile]);
+    if (!thumbPreviewUrl) return;
+    return () => URL.revokeObjectURL(thumbPreviewUrl);
+  }, [thumbPreviewUrl]);
+
+  const handleThumbnailChange = (nextFile) => {
+    setThumbFile(nextFile);
+    setThumbPreviewUrl(nextFile ? URL.createObjectURL(nextFile) : "");
+  };
 
   const validate = () => {
     if (!form.class_id) return "Please choose a class.";
@@ -568,7 +572,7 @@ function ResourceFormModal({
   const previewFileType = file?.type || existingFile?.type || "";
   const previewFileSize = file?.size || existingFile?.size || 0;
   const previewClass = classes.find((c) => c.id === form.class_id)?.name || "—";
-  const PreviewIcon = iconForType(previewFileType);
+  const previewIcon = iconForType(previewFileType);
   const notePreviewText = (() => {
     if (typeof window === "undefined") return "";
     const tmp = document.createElement("div");
@@ -681,7 +685,7 @@ function ResourceFormModal({
                     type="button"
                     className={styles.removeFile}
                     onClick={() => {
-                      setThumbFile(null);
+                      handleThumbnailChange(null);
                       setExistingThumb("");
                     }}
                   >
@@ -698,7 +702,9 @@ function ResourceFormModal({
                   type="file"
                   accept="image/*"
                   hidden
-                  onChange={(e) => setThumbFile(e.target.files?.[0] || null)}
+                  onChange={(e) =>
+                    handleThumbnailChange(e.target.files?.[0] || null)
+                  }
                 />
               </label>
             </div>
@@ -807,7 +813,7 @@ function ResourceFormModal({
                   <img src={previewThumb} alt="" />
                 ) : (
                   <div className={styles.cardThumbFallback}>
-                    <PreviewIcon size={28} />
+                    {previewIcon}
                   </div>
                 )}
               </div>

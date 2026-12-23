@@ -391,11 +391,14 @@ function LessonFormModal({
   const update = (k, v) => setForm((p) => ({ ...p, [k]: v }));
 
   useEffect(() => {
-    if (!thumbFile) return setThumbPreviewUrl("");
-    const url = URL.createObjectURL(thumbFile);
-    setThumbPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [thumbFile]);
+    if (!thumbPreviewUrl) return;
+    return () => URL.revokeObjectURL(thumbPreviewUrl);
+  }, [thumbPreviewUrl]);
+
+  const handleThumbnailChange = (nextFile) => {
+    setThumbFile(nextFile);
+    setThumbPreviewUrl(nextFile ? URL.createObjectURL(nextFile) : "");
+  };
 
   const addFiles = (list) => {
     const incoming = Array.from(list || []).filter(
@@ -634,7 +637,7 @@ function LessonFormModal({
                     type="button"
                     className={styles.removeFile}
                     onClick={() => {
-                      setThumbFile(null);
+                      handleThumbnailChange(null);
                       setExistingThumb("");
                     }}
                   >
@@ -649,7 +652,9 @@ function LessonFormModal({
                   type="file"
                   accept="image/*"
                   hidden
-                  onChange={(e) => setThumbFile(e.target.files?.[0] || null)}
+                  onChange={(e) =>
+                    handleThumbnailChange(e.target.files?.[0] || null)
+                  }
                 />
               </label>
             </div>

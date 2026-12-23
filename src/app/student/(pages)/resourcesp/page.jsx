@@ -26,14 +26,15 @@ import { createClient } from "../../../supabase/client";
 import styles from "./styles.module.css";
 
 function iconForType(type = "") {
-  if (type.startsWith("audio/")) return Music;
-  if (type.startsWith("video/")) return Video;
-  if (type.startsWith("image/")) return ImageIcon;
-  if (type.includes("pdf")) return FileText;
+  const fileType = typeof type === "string" ? type : "";
+  if (fileType.startsWith("audio/")) return Music;
+  if (fileType.startsWith("video/")) return Video;
+  if (fileType.startsWith("image/")) return ImageIcon;
+  if (fileType.includes("pdf")) return FileText;
   if (
-    type.includes("zip") ||
-    type.includes("compressed") ||
-    type.includes("tar")
+    fileType.includes("zip") ||
+    fileType.includes("compressed") ||
+    fileType.includes("tar")
   )
     return FileArchive;
   return FileText;

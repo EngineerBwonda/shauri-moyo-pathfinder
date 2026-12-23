@@ -73,11 +73,37 @@ export default function InstructorLoginPage() {
 
       // Optional: verify this user is actually an instructor
       const role = data.user.user_metadata?.role;
-      const { data: instructorRow } = await supabase
+      let { data: instructorRow } = await supabase
         .from("instructors")
         .select("id")
         .eq("user_id", data.user.id)
         .maybeSingle();
+
+      if (role === "instructor" && !instructorRow) {
+        const metadata = data.user.user_metadata || {};
+        const { data: createdInstructor, error: createError } = await supabase
+          .from("instructors")
+          .upsert(
+            {
+              user_id: data.user.id,
+              full_name:
+                metadata.full_name ||
+                data.user.email?.split("@")[0] ||
+                "Instructor",
+              gender: metadata.gender || null,
+              contact: metadata.contact || null,
+            },
+            { onConflict: "user_id" },
+          )
+          .select("id")
+          .single();
+
+        if (!createError) {
+          instructorRow = createdInstructor;
+        } else {
+          console.error("Unable to create instructor profile:", createError);
+        }
+      }
 
       if (role !== "instructor" && !instructorRow) {
         setError(

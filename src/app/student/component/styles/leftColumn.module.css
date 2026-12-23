@@ -248,6 +248,14 @@
 .customTable tr:last-child td {
   border-bottom: none;
 }
+.assignmentTitleLink {
+  color: var(--primary-green);
+  font-weight: 700;
+  text-decoration: none;
+}
+.assignmentTitleLink:hover {
+  text-decoration: underline;
+}
 .statusBadge {
   padding: 4px 10px;
   border-radius: 12px;

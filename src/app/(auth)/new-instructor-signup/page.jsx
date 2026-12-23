@@ -112,6 +112,27 @@ export default function InstructorRegisterPage() {
         return;
       }
 
+      if (authData.session) {
+        const { error: profileError } = await supabase
+          .from("instructors")
+          .upsert(
+            {
+              user_id: authData.user.id,
+              full_name: formData.fullName.trim(),
+              gender: formData.gender,
+              contact: formData.contact.trim(),
+            },
+            { onConflict: "user_id" },
+          );
+
+        if (profileError) {
+          console.error(
+            "Instructor account created but profile setup failed:",
+            profileError,
+          );
+        }
+      }
+
       router.replace("/new-instructor-login");
     } catch (err) {
       console.error(err);

@@ -17,29 +17,30 @@ export default function PublishedCourseGrid({ limit }) {
     const loadCourses = async () => {
       try {
         const supabase = createClient();
+        const { data: authData, error: authError } =
+          await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!authData.user) throw new Error("Please sign in to view courses.");
+
+        const { data: registration, error: registrationError } =
+          await supabase
+            .from("registrations")
+            .select("id")
+            .eq("user_id", authData.user.id)
+            .maybeSingle();
+        if (registrationError) throw registrationError;
+        if (!registration) throw new Error("Registration not found.");
+
         const { data, error: queryError } = await supabase
-          .from("courses")
-          .select("id, title, description, category, cover_path, created_at")
+          .from("view_registration_courses")
+          .select("*")
+          .eq("registration_id", registration.id)
           .order("created_at", { ascending: false })
           .limit(limit ?? 100);
 
         if (queryError) throw queryError;
 
-        const coursesWithCovers = await Promise.all(
-          (data ?? []).map(async (course) => {
-            if (!course.cover_path) return { ...course, coverUrl: null };
-
-            const { data: signedCover, error: coverError } =
-              await supabase.storage
-                .from("course-covers")
-                .createSignedUrl(course.cover_path, 3600);
-
-            if (coverError) throw coverError;
-            return { ...course, coverUrl: signedCover.signedUrl };
-          }),
-        );
-
-        if (!cancelled) setCourses(coursesWithCovers);
+        if (!cancelled) setCourses(data ?? []);
       } catch (loadError) {
         console.error("Unable to load published courses:", loadError);
         if (!cancelled) {
@@ -82,22 +83,24 @@ export default function PublishedCourseGrid({ limit }) {
       {courses.map((course) => (
         <Link
           className={styles.card}
-          href={`/componentc/course/${course.id}`}
+          href="/student/my-courses"
           key={course.id}
         >
           <div
             className={styles.cover}
             style={
-              course.coverUrl
-                ? { backgroundImage: `url("${course.coverUrl}")` }
+            course.cover_url
+              ? { backgroundImage: `url("${course.cover_url}")` }
                 : undefined
             }
             aria-hidden="true"
           >
-            {!course.coverUrl && <BookOpen size={32} />}
+          {!course.cover_url && <BookOpen size={32} />}
           </div>
           <div className={styles.cardBody}>
-            <span className={styles.category}>{course.category}</span>
+          <span className={styles.category}>
+            {course.class_name || "Your class"}
+          </span>
             <h3>{course.title}</h3>
             <p>{course.description}</p>
             <span className={styles.openLink}>
