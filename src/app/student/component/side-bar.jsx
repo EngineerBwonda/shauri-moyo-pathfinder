@@ -11,6 +11,7 @@ import {
   TrendingUp,
   Calendar,
   MoreHorizontal,
+  Megaphone,
 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
@@ -27,6 +28,7 @@ const links = [
   //   icon: CheckSquare,
   // },
   { href: "/student/resourcesp", label: "Resources", icon: Folder },
+  { href: "/student/announcement", label: "Announcements", icon: Megaphone },
   //{ href: "/student/lessons", label: "Lessons", icon: TrendingUp },
   { href: "/student/my-courses", label: "My Courses", icon: BookOpen },
   //{ href: "/student/progress", label: "Progress", icon: TrendingUp },

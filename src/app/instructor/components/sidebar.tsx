@@ -10,6 +10,7 @@ import {
   Users,
   Settings,
   Folder,
+  Megaphone,
 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
@@ -30,6 +31,11 @@ const primaryLinks = [
     icon: CheckSquare,
   },
   { label: "Resources", href: "/instructor/resources", icon: Folder },
+  {
+    label: "Announcements",
+    href: "/instructor/announcement",
+    icon: Megaphone,
+  },
   { label: "Students", href: "/instructor/students", icon: Users },
   { label: "Profile", href: "/instructor/profile", icon: Settings },
 ];
