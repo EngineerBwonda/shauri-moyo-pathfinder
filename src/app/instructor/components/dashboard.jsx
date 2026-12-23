@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Megaphone,
-  Calendar,
   BookOpen,
   FileText,
   Link as LinkIcon,
@@ -28,6 +27,9 @@ export default function Dashboard() {
   const [assignments, setAssignments] = useState([]);
   const [assignmentsLoading, setAssignmentsLoading] = useState(true);
   const [selectedAssignment, setSelectedAssignment] = useState(null);
+  const [announcements, setAnnouncements] = useState([]);
+  const [announcementsLoading, setAnnouncementsLoading] = useState(true);
+  const [announcementsError, setAnnouncementsError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -42,6 +44,8 @@ export default function Dashboard() {
         console.error("Unable to load instructor greeting:", authError);
         setCoursesLoading(false);
         setAssignmentsLoading(false);
+        setAnnouncementsLoading(false);
+        setAnnouncementsError("Unable to load announcements.");
         return;
       }
 
@@ -49,15 +53,16 @@ export default function Dashboard() {
       if (!user) {
         setCoursesLoading(false);
         setAssignmentsLoading(false);
+        setAnnouncementsLoading(false);
+        setAnnouncementsError("Sign in to view announcements.");
         return;
       }
 
-      const { data: instructor, error: instructorError } =
-        await supabase
-          .from("instructors")
-          .select("id, full_name")
-          .eq("user_id", user.id)
-          .maybeSingle();
+      const { data: instructor, error: instructorError } = await supabase
+        .from("instructors")
+        .select("id, full_name")
+        .eq("user_id", user.id)
+        .maybeSingle();
 
       if (!active) return;
 
@@ -65,6 +70,8 @@ export default function Dashboard() {
         console.error("Unable to load instructor name:", instructorError);
         setCoursesLoading(false);
         setAssignmentsLoading(false);
+        setAnnouncementsLoading(false);
+        setAnnouncementsError("Unable to load announcements.");
         return;
       }
 
@@ -78,6 +85,8 @@ export default function Dashboard() {
       if (!instructor) {
         setCoursesLoading(false);
         setAssignmentsLoading(false);
+        setAnnouncementsLoading(false);
+        setAnnouncementsError("Instructor profile not found.");
         return;
       }
 
@@ -116,8 +125,30 @@ export default function Dashboard() {
         setAssignments(instructorAssignments || []);
       }
 
+      const { data: instructorAnnouncements, error: announcementsError } =
+        await supabase
+          .from("view_announcements")
+          .select("id, title, body, created_at")
+          .eq("created_by", user.id)
+          .eq("is_published", true)
+          .order("created_at", { ascending: false })
+          .limit(4);
+
+      if (!active) return;
+
+      if (announcementsError) {
+        console.error(
+          "Unable to load instructor announcements:",
+          announcementsError,
+        );
+        setAnnouncementsError("Unable to load announcements.");
+      } else {
+        setAnnouncements(instructorAnnouncements || []);
+      }
+
       setCoursesLoading(false);
       setAssignmentsLoading(false);
+      setAnnouncementsLoading(false);
     }
 
     loadDashboardData().catch((error) => {
@@ -125,6 +156,8 @@ export default function Dashboard() {
       if (active) {
         setCoursesLoading(false);
         setAssignmentsLoading(false);
+        setAnnouncementsLoading(false);
+        setAnnouncementsError("Unable to load announcements.");
       }
     });
 
@@ -156,7 +189,8 @@ export default function Dashboard() {
             {courses[0]?.is_published ? "Published Course" : "Featured Course"}
           </span>
           <h2 className={styles.heroTitle}>
-            {courses[0]?.title || (coursesLoading ? "Loading courses..." : "No courses yet")}
+            {courses[0]?.title ||
+              (coursesLoading ? "Loading courses..." : "No courses yet")}
           </h2>
           <p className={styles.heroDesc}>
             {courses[0]?.description ||
@@ -178,7 +212,9 @@ export default function Dashboard() {
               <BookOpen size={20} />
             </div>
             <p className={styles.kpiLabel}>My Courses</p>
-            <h3 className={styles.kpiValue}>{coursesLoading ? "…" : courses.length}</h3>
+            <h3 className={styles.kpiValue}>
+              {coursesLoading ? "…" : courses.length}
+            </h3>
             <span className={styles.kpiSub}>Created</span>
           </div>
           <div className={styles.kpiCard}>
@@ -231,9 +267,9 @@ export default function Dashboard() {
               No courses yet. Create your first course.
             </Link>
           ) : (
-            courses.slice(0, 4).map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))
+            courses
+              .slice(0, 4)
+              .map((course) => <CourseCard key={course.id} course={course} />)
           )}
         </div>
 
@@ -243,10 +279,7 @@ export default function Dashboard() {
             <h3 className={styles.cardTitle}>
               <FileText size={18} /> Upcoming Assignments
             </h3>
-            <Link
-              href="/instructor/assignment"
-              className={styles.viewAll}
-            >
+            <Link href="/instructor/assignment" className={styles.viewAll}>
               View All <ChevronRight size={14} />
             </Link>
           </div>
@@ -318,68 +351,73 @@ export default function Dashboard() {
 
       {/* RIGHT COLUMN */}
       <div className={styles.rightColumn}>
-        <div className={styles.dateBox}>
+        {/* <div className={styles.dateBox}>
           <Calendar size={20} color="var(--inst-primary)" />
           <div>
             <span className={styles.dateText}>April 27, 2025</span>
             <span className={styles.dayText}>Sunday</span>
           </div>
-        </div>
+        </div> */}
 
         <div className={styles.sideCard}>
           <div className={styles.sideCardHeader}>
             <h3>
               <Megaphone size={16} /> Announcements
             </h3>
-            <span className={styles.viewAll}>View all</span>
+            <Link href="/instructor/announcement" className={styles.viewAll}>
+              View all <ChevronRight size={14} />
+            </Link>
           </div>
-          <ul className={styles.announcementList}>
-            <Announcement
-              icon={<Calendar size={14} />}
-              title="Next Club Meeting"
-              text="Our next Pathfinder meeting will be on April 27, 2025, at 10:00 AM."
-              date="Apr 20, 2025"
-            />
-            <Announcement
-              icon={<BookOpen size={14} />}
-              title="New Lesson Added"
-              text='The "Outdoor Skills" lesson has been added to the Basic Training course.'
-              date="Apr 16, 2025"
-            />
-            <Announcement
-              icon={<FileText size={14} />}
-              title="Assignment Reminder"
-              text='Please submit your "Community Service Report" by April 25, 2025.'
-              date="Apr 16, 2025"
-            />
-            <Announcement
-              icon={<Calendar size={14} />}
-              title="Upcoming Event"
-              text="Pathfinder Camporee 2025 will be held from May 16-18, 2025."
-              date="Apr 12, 2025"
-            />
-          </ul>
+          {announcementsError ? (
+            <p className={styles.announcementState} role="alert">
+              {announcementsError}
+            </p>
+          ) : announcementsLoading ? (
+            <p className={styles.announcementState}>
+              Loading announcements…
+            </p>
+          ) : announcements.length === 0 ? (
+            <p className={styles.announcementState}>
+              No published announcements yet.
+            </p>
+          ) : (
+            <ul className={styles.announcementList}>
+              {announcements.map((announcement) => (
+                <Announcement
+                  key={announcement.id}
+                  icon={<Megaphone size={14} />}
+                  title={announcement.title}
+                  text={announcement.body}
+                  date={
+                    announcement.created_at
+                      ? new Date(
+                          announcement.created_at,
+                        ).toLocaleDateString(undefined, {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        })
+                      : ""
+                  }
+                />
+              ))}
+            </ul>
+          )}
         </div>
 
-        <div className={styles.sideCard}>
+        {/* <div className={styles.sideCard}>
           <div className={styles.sideCardHeader}>
             <h3>
               <LinkIcon size={16} /> Quick Links
             </h3>
           </div>
-          <Link
-            href="/instructor/my-courses"
-            className={styles.quickLink}
-          >
+          <Link href="/instructor/my-courses" className={styles.quickLink}>
             <div>
               <BookOpen size={16} /> View All Courses
             </div>{" "}
             <ChevronRight size={16} />
           </Link>
-          <Link
-            href="/instructor/assignment"
-            className={styles.quickLink}
-          >
+          <Link href="/instructor/assignment" className={styles.quickLink}>
             <div>
               <FileText size={16} /> My Assignments
             </div>{" "}
@@ -396,12 +434,10 @@ export default function Dashboard() {
               <Compass size={16} /> Pathfinder Handbook
             </div>{" "}
           </div>
-        </div>
+        </div> */}
 
         <div className={styles.quoteCard}>
-          <p className={styles.quoteText}>
-            The more you learn, the more you can serve.
-          </p>
+          <p className={styles.quoteText}>The love of Christ compels us</p>
           <p className={styles.quoteAuthor}>— Pathfinder Motto</p>
         </div>
 
@@ -422,7 +458,9 @@ export default function Dashboard() {
             ></div>
             <div className={styles.continueInfo}>
               <h6>{courses[0]?.title || "No course selected"}</h6>
-              <p>{courses[0]?.class_name || "Create a course to get started"}</p>
+              <p>
+                {courses[0]?.class_name || "Create a course to get started"}
+              </p>
               <div className={styles.progressRow}>
                 <div className={styles.progressBar}>
                   <div

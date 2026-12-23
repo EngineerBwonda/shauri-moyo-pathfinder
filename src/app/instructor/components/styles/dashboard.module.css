@@ -515,6 +515,12 @@
   padding: 0;
   margin: 0;
 }
+.announcementState {
+  margin: 0;
+  color: var(--inst-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
 .announcementList li {
   display: flex;
   gap: 12px;
