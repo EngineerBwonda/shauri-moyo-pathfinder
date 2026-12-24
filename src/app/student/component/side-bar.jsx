@@ -10,8 +10,10 @@ import {
   Folder,
   TrendingUp,
   Calendar,
+  CalendarDays,
   MoreHorizontal,
   Megaphone,
+  BrainCircuit,
 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
@@ -22,13 +24,19 @@ const links = [
   { href: "/student", label: "Dashboard", icon: Home },
   // { href: "/student/pages/my-courses", label: "My Courses", icon: BookOpen },
   { href: "/student/lessons", label: "Lessons", icon: FileText },
+  {
+    href: "/student/pbe",
+    label: "Bible Experience",
+    icon: BrainCircuit,
+  },
   // {
   //   href: "/student/pages/assignments",
   //   label: "Assignments",
   //   icon: CheckSquare,
   // },
-  { href: "/student/resourcesp", label: "Resources", icon: Folder },
+  { href: "/student/resourcesp", label: "Library", icon: Folder },
   { href: "/student/announcement", label: "Announcements", icon: Megaphone },
+  { href: "/student/events", label: "Events", icon: CalendarDays },
   //{ href: "/student/lessons", label: "Lessons", icon: TrendingUp },
   { href: "/student/my-courses", label: "My Courses", icon: BookOpen },
   //{ href: "/student/progress", label: "Progress", icon: TrendingUp },

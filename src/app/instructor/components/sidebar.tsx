@@ -11,6 +11,8 @@ import {
   Settings,
   Folder,
   Megaphone,
+  BrainCircuit,
+  CalendarDays,
 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
@@ -30,12 +32,19 @@ const primaryLinks = [
     href: "/instructor/assignment",
     icon: CheckSquare,
   },
+  {
+    label: "Bible Experience",
+    href: "/instructor/pbe",
+    icon: BrainCircuit,
+  },
   { label: "Resources", href: "/instructor/resources", icon: Folder },
+
   {
     label: "Announcements",
     href: "/instructor/announcement",
     icon: Megaphone,
   },
+  { label: "Events", href: "/instructor/events", icon: CalendarDays },
   { label: "Students", href: "/instructor/students", icon: Users },
   { label: "Profile", href: "/instructor/profile", icon: Settings },
 ];

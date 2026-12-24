@@ -665,6 +665,23 @@
 }
 
 @media (max-width: 768px) {
+  .courseGrid {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 8px;
+  }
+
+  .courseCard {
+    flex: 0 0 clamp(120px, 42%, 280px);
+    scroll-snap-align: start;
+  }
+
+  .courseEmpty {
+    flex: 0 0 100%;
+  }
+
   .greeting {
     font-size: 23px;
     line-height: 1.25;
