@@ -124,13 +124,18 @@
   border-radius: 12px;
   margin-bottom: 16px;
 }
-.continueImage {
+.gameIcon {
+  display: grid;
   width: 60px;
   height: 60px;
+  flex: 0 0 60px;
+  place-items: center;
   border-radius: 8px;
-  background-image: url("https://images.unsplash.com/photo-1504052434569-70ad5836ab65?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80");
-  background-size: cover;
-  background-position: center;
+  background-color: var(--primary-light);
+  color: var(--primary-green);
+}
+.continueInfo {
+  min-width: 0;
 }
 .continueInfo h6 {
   font-size: 14px;
@@ -142,25 +147,6 @@
   color: var(--text-muted);
   margin: 0 0 8px 0;
 }
-.progressBar {
-  height: 4px;
-  background-color: var(--bg-color);
-  border-radius: 2px;
-  margin-bottom: 8px;
-  overflow: hidden;
-}
-.progressFill {
-  height: 100%;
-  background-color: var(--primary-green);
-  border-radius: 2px;
-}
-.progressText {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
 .continueBtn {
   width: 100%;
   background-color: var(--primary-dark);
@@ -169,7 +155,14 @@
   padding: 10px;
   border-radius: 8px;
   font-weight: 500;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.continueBtn:hover {
+  background-color: var(--primary-green);
 }
 
 @media (max-width: 768px) {

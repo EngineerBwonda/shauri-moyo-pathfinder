@@ -52,6 +52,6 @@
 @media (min-width: 1025px) {
   .contentGrid {
     padding: 24px;
-    gap: 24px;
+    gap: 24px 48px;
   }
 }

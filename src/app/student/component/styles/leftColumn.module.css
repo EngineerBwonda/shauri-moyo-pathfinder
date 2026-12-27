@@ -140,6 +140,52 @@
   margin: 0;
 }
 
+.eventsSection {
+  margin-bottom: 40px;
+}
+
+.eventCover {
+  position: relative;
+}
+.eventDateBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  min-width: 42px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--primary-green);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+}
+.eventDateDay {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.eventDateMonth {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.eventMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.eventMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .courseGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

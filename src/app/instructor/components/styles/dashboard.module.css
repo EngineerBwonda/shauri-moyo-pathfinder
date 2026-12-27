@@ -173,6 +173,17 @@
   gap: 4px;
 }
 
+.eventState {
+  margin: 0 0 32px;
+  padding: 16px;
+  border: 1px dashed var(--inst-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--inst-text-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
 .courseGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

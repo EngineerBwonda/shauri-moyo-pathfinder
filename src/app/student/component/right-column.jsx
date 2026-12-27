@@ -2,16 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Megaphone,
-  BookOpen,
-  FileText,
-  Link as LinkIcon,
-  Folder,
-  Compass,
-  PlayCircle,
-  ChevronRight,
-} from "lucide-react";
+import { Megaphone, BrainCircuit, ChevronRight } from "lucide-react";
 import { createClient } from "../../supabase/client";
 import styles from "./styles/right-column.module.css";
 
@@ -189,35 +180,29 @@ export default function RightColumn() {
         <p className={styles.quoteAuthor}>— Pathfinder Motto</p>
       </div>
 
-      {/* CONTINUE LEARNING */}
+      {/* PATHFINDER BIBLE EXPERIENCE */}
       <div className={styles.card}>
         <div className={styles.sectionHeader} style={{ marginBottom: "16px" }}>
           <h2 className={styles.sectionTitle} style={{ fontSize: "18px" }}>
-            <PlayCircle
+            <BrainCircuit
               size={18}
               style={{ marginRight: "8px", verticalAlign: "middle" }}
             />
-            Continue Learning
+            Play a Bible Experience Game
           </h2>
         </div>
         <div className={styles.continueCard}>
-          <div className={styles.continueImage}></div>
+          <div className={styles.gameIcon}>
+            <BrainCircuit size={26} />
+          </div>
           <div className={styles.continueInfo}>
-            <h6>Spiritual Growth</h6>
-            <p>Lesson 3: Prayer and Daily Devotion</p>
-            <div className={styles.progressBar} style={{ marginBottom: "4px" }}>
-              <div
-                className={styles.progressFill}
-                style={{ width: "67%" }}
-              ></div>
-            </div>
-            <div className={styles.progressText} style={{ marginBottom: 0 }}>
-              <span></span>
-              <span>67%</span>
-            </div>
+            <h6>Pathfinder Bible Experience</h6>
+            <p>Choose a question set and test your Bible knowledge.</p>
           </div>
         </div>
-        <button className={styles.continueBtn}>Continue</button>
+        <Link href="/student/pbe" className={styles.continueBtn}>
+          Choose a question set <ChevronRight size={16} />
+        </Link>
       </div>
     </div>
   );

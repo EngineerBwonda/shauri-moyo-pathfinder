@@ -110,3 +110,18 @@
 .empty p {
   margin: 0;
 }
+
+@media (max-width: 1024px) {
+  .grid {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 8px;
+  }
+
+  .card {
+    flex: 0 0 clamp(240px, 32vw, 280px);
+    scroll-snap-align: start;
+  }
+}

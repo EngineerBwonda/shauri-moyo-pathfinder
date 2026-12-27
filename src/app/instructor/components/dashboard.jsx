@@ -14,6 +14,9 @@ import {
   Play,
   Award,
   X,
+  CalendarDays,
+  Clock,
+  MapPin,
 } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "../../supabase/client";
@@ -30,6 +33,9 @@ export default function Dashboard() {
   const [announcements, setAnnouncements] = useState([]);
   const [announcementsLoading, setAnnouncementsLoading] = useState(true);
   const [announcementsError, setAnnouncementsError] = useState("");
+  const [events, setEvents] = useState([]);
+  const [eventsLoading, setEventsLoading] = useState(true);
+  const [eventsError, setEventsError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -46,6 +52,8 @@ export default function Dashboard() {
         setAssignmentsLoading(false);
         setAnnouncementsLoading(false);
         setAnnouncementsError("Unable to load announcements.");
+        setEventsLoading(false);
+        setEventsError("Unable to load events.");
         return;
       }
 
@@ -55,6 +63,8 @@ export default function Dashboard() {
         setAssignmentsLoading(false);
         setAnnouncementsLoading(false);
         setAnnouncementsError("Sign in to view announcements.");
+        setEventsLoading(false);
+        setEventsError("Sign in to view events.");
         return;
       }
 
@@ -72,6 +82,8 @@ export default function Dashboard() {
         setAssignmentsLoading(false);
         setAnnouncementsLoading(false);
         setAnnouncementsError("Unable to load announcements.");
+        setEventsLoading(false);
+        setEventsError("Unable to load events.");
         return;
       }
 
@@ -87,6 +99,8 @@ export default function Dashboard() {
         setAssignmentsLoading(false);
         setAnnouncementsLoading(false);
         setAnnouncementsError("Instructor profile not found.");
+        setEventsLoading(false);
+        setEventsError("Instructor profile not found.");
         return;
       }
 
@@ -146,9 +160,30 @@ export default function Dashboard() {
         setAnnouncements(instructorAnnouncements || []);
       }
 
+      const { data: instructorEvents, error: eventsError } = await supabase
+        .from("view_events")
+        .select(
+          "id, title, description, starts_at, location, class_name, is_published, cover_url",
+        )
+        .eq("created_by", user.id)
+        .gte("starts_at", new Date().toISOString())
+        .order("starts_at", { ascending: true })
+        .limit(4);
+
+      if (!active) return;
+
+      if (eventsError) {
+        console.error("Unable to load instructor events:", eventsError);
+        setEvents([]);
+        setEventsError("Unable to load events.");
+      } else {
+        setEvents(instructorEvents || []);
+      }
+
       setCoursesLoading(false);
       setAssignmentsLoading(false);
       setAnnouncementsLoading(false);
+      setEventsLoading(false);
     }
 
     loadDashboardData().catch((error) => {
@@ -158,6 +193,8 @@ export default function Dashboard() {
         setAssignmentsLoading(false);
         setAnnouncementsLoading(false);
         setAnnouncementsError("Unable to load announcements.");
+        setEventsLoading(false);
+        setEventsError("Unable to load events.");
       }
     });
 
@@ -245,6 +282,82 @@ export default function Dashboard() {
             <span className={styles.kpiSub}>Average</span>
           </div>
         </div>
+
+        {/* Upcoming Events */}
+        <div className={styles.sectionHeader}>
+          <div>
+            <h2 className={styles.sectionTitle}>Upcoming Events</h2>
+            <p className={styles.sectionSubtitle}>
+              Keep track of your next activities
+            </p>
+          </div>
+          <Link href="/instructor/events" className={styles.viewAll}>
+            View All Events <ChevronRight size={14} />
+          </Link>
+        </div>
+
+        {eventsError ? (
+          <p className={styles.eventState} role="alert">
+            {eventsError}
+          </p>
+        ) : eventsLoading ? (
+          <p className={styles.eventState}>Loading upcoming events...</p>
+        ) : events.length === 0 ? (
+          <Link href="/instructor/events" className={styles.eventState}>
+            No upcoming events. Create an event to get started.
+          </Link>
+        ) : (
+          <div className={styles.courseGrid}>
+            {events.map((event) => (
+              <Link
+                key={event.id}
+                href="/instructor/events"
+                className={styles.courseCard}
+              >
+                <div
+                  className={styles.courseImage}
+                  style={
+                    event.cover_url
+                      ? { backgroundImage: `url("${event.cover_url}")` }
+                      : undefined
+                  }
+                >
+                  <span
+                    className={`${styles.courseBadge} ${
+                      event.is_published
+                        ? styles.badgeProgress
+                        : styles.badgeNotStarted
+                    }`}
+                  >
+                    {event.is_published ? "Published" : "Draft"}
+                  </span>
+                </div>
+                <div className={styles.courseBody}>
+                  <h4 className={styles.courseTitle}>{event.title}</h4>
+                  <p className={styles.courseDesc}>
+                    {event.description || "Upcoming event"}
+                  </p>
+                  <div className={styles.courseMeta}>
+                    <span>
+                      <CalendarDays size={12} />
+                      {formatEventDate(event.starts_at)}
+                    </span>
+                    <span>
+                      <Clock size={12} />
+                      {formatEventTime(event.starts_at)}
+                    </span>
+                    {event.location && (
+                      <span>
+                        <MapPin size={12} />
+                        {event.location}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
 
         {/* Courses */}
         <div className={styles.sectionHeader}>
@@ -510,6 +623,32 @@ function formatDueDate(value) {
     month: "short",
     day: "numeric",
     year: "numeric",
+  });
+}
+
+function formatEventDate(value) {
+  if (!value) return "Date unavailable";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+  return date.toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function formatEventTime(value) {
+  if (!value) return "Time unavailable";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Time unavailable";
+
+  return date.toLocaleTimeString(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
   });
 }
 
