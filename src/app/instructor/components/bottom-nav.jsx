@@ -3,10 +3,13 @@
 import { useState } from "react";
 import {
   BookOpen,
+  BrainCircuit,
+  CalendarDays,
   CheckSquare,
   FileText,
   Folder,
   Home,
+  Megaphone,
   Plus,
   Settings,
   Users,
@@ -28,7 +31,18 @@ const extraLinks = [
     label: "Assignments",
     icon: CheckSquare,
   },
-  { href: "/instructor/resources", label: "Resources", icon: Folder },
+  {
+    href: "/instructor/pbe",
+    label: "Bible Experience",
+    icon: BrainCircuit,
+  },
+  { href: "/instructor/resourcesp", label: "Resources", icon: Folder },
+  {
+    href: "/instructor/announcement",
+    label: "Announcements",
+    icon: Megaphone,
+  },
+  { href: "/instructor/events", label: "Events", icon: CalendarDays },
   { href: "/instructor/students", label: "Students", icon: Users },
   { href: "/instructor/profile", label: "Profile", icon: Settings },
 ];
