@@ -11,6 +11,10 @@ import {
   TrendingUp,
   Calendar,
   MoreHorizontal,
+  BrainCircuit,
+  CalendarDays,
+  Megaphone,
+  UserRound,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,20 +22,32 @@ import styles from "./styles/bottom-nav.module.css";
 
 const primaryLinks = [
   { href: "/student", label: "Home", icon: Home },
-  { href: "/student/pages/my-courses", label: "Courses", icon: BookOpen },
+  { href: "/student/my-courses", label: "Courses", icon: BookOpen },
   { href: "/student/lessons", label: "Lessons", icon: FileText },
 ];
 
 const extraLinks = [
   {
-    href: "/student/pages/assignments",
+    href: "/student/assignment",
     label: "Assignments",
     icon: FileText,
   },
-  { href: "/student/pages/resources", label: "Resources", icon: Folder },
+  {
+    href: "/student/pbe",
+    label: "Bible Experience",
+    icon: BrainCircuit,
+  },
+  { href: "/student/resourcesp", label: "Library", icon: Folder },
+  {
+    href: "/student/announcement",
+    label: "Announcements",
+    icon: Megaphone,
+  },
+  { href: "/student/events", label: "Events", icon: CalendarDays },
   { href: "/student/progress", label: "Progress", icon: TrendingUp },
   { href: "/student/calendar", label: "Calendar", icon: Calendar },
   { href: "/student/pages/more", label: "More", icon: MoreHorizontal },
+  { href: "/student/profile", label: "Profile", icon: UserRound },
 ];
 
 export default function BottomNav() {
