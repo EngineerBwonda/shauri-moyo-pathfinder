@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Megaphone, BrainCircuit, ChevronRight } from "lucide-react";
+import { BrainCircuit, ChevronRight, Megaphone } from "lucide-react";
 import { createClient } from "../../supabase/client";
 import styles from "./styles/right-column.module.css";
 
@@ -14,14 +14,12 @@ export default function RightColumn() {
   useEffect(() => {
     let cancelled = false;
 
-    (async () => {
+    async function loadAnnouncements() {
       try {
         const supabase = createClient();
         const { data: auth, error: authError } = await supabase.auth.getUser();
         if (authError) throw authError;
-        if (!auth?.user) {
-          throw new Error("Sign in to view announcements.");
-        }
+        if (!auth?.user) throw new Error("Sign in to view announcements.");
 
         const { data: registration, error: registrationError } = await supabase
           .from("registrations")
@@ -29,9 +27,7 @@ export default function RightColumn() {
           .eq("user_id", auth.user.id)
           .maybeSingle();
         if (registrationError) throw registrationError;
-        if (!registration) {
-          throw new Error("Student registration not found.");
-        }
+        if (!registration) throw new Error("Student registration not found.");
 
         const slug = (registration.ay_class || "").split(" ")[0].toLowerCase();
         let classId = null;
@@ -52,16 +48,13 @@ export default function RightColumn() {
           .order("created_at", { ascending: false })
           .limit(4);
 
-        if (classId) {
-          query = query.or(`class_id.eq.${classId},class_id.is.null`);
-        } else {
-          query = query.is("class_id", null);
-        }
+        query = classId
+          ? query.or(`class_id.eq.${classId},class_id.is.null`)
+          : query.is("class_id", null);
 
         const { data, error } = await query;
         if (error) throw error;
-        if (cancelled) return;
-        setAnnouncements(data || []);
+        if (!cancelled) setAnnouncements(data || []);
       } catch (error) {
         console.error("Unable to load student announcements:", error);
         if (!cancelled) {
@@ -72,8 +65,9 @@ export default function RightColumn() {
       } finally {
         if (!cancelled) setAnnouncementsLoading(false);
       }
-    })();
+    }
 
+    loadAnnouncements();
     return () => {
       cancelled = true;
     };
@@ -81,7 +75,6 @@ export default function RightColumn() {
 
   return (
     <div>
-      {/* ANNOUNCEMENTS */}
       <div className={styles.card}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle} style={{ fontSize: "18px" }}>
@@ -110,7 +103,7 @@ export default function RightColumn() {
           <ul className={styles.announcementList}>
             {announcements.map((announcement) => (
               <li key={announcement.id} className={styles.announcementItem}>
-                <div className={styles.announcementIcon}>
+                <div className={styles.announcementIcon} aria-hidden="true">
                   <Megaphone size={14} />
                 </div>
                 <div className={styles.announcementContent}>

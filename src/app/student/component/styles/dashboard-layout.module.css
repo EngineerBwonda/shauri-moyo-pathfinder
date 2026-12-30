@@ -24,6 +24,10 @@
   min-width: 0;
 }
 
+.contentGridWide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* MOBILE ADJUSTMENTS */
 @media (max-width: 1024px) {
   .contentGrid {
@@ -37,9 +41,9 @@
   }
 
   .contentGrid {
-    padding: 16px;
+    padding: 8px;
     padding-bottom: 96px;
-    gap: 16px;
+    gap: 8px;
   }
 }
 

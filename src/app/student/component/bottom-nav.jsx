@@ -44,33 +44,23 @@ const extraLinks = [
     icon: Megaphone,
   },
   { href: "/student/events", label: "Events", icon: CalendarDays },
-  { href: "/student/progress", label: "Progress", icon: TrendingUp },
-  { href: "/student/calendar", label: "Calendar", icon: Calendar },
-  { href: "/student/pages/more", label: "More", icon: MoreHorizontal },
+  // { href: "/student/progress", label: "Progress", icon: TrendingUp },
+  // { href: "/student/calendar", label: "Calendar", icon: Calendar },
+  // { href: "/student/pages/more", label: "More", icon: MoreHorizontal },
   { href: "/student/profile", label: "Profile", icon: UserRound },
 ];
 
 export default function BottomNav() {
   const pathname = usePathname();
   const [fabOpen, setFabOpen] = useState(false);
-  const isDashboard = pathname === "/student";
 
   return (
     <>
-      {/* Back button for subpages */}
-      {!isDashboard && (
-        <Link href="/student" className={styles.backLink}>
-          ← Back to Dashboard
-        </Link>
-      )}
-
       <nav className={styles.bottomNav}>
         {/* Primary Links */}
         {primaryLinks.map(({ href, label, icon: Icon }) => {
           const isActive =
-            href === "/student"
-              ? pathname === href
-              : pathname.startsWith(href);
+            href === "/student" ? pathname === href : pathname.startsWith(href);
 
           return (
             <Link

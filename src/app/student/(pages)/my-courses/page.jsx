@@ -97,16 +97,37 @@ export default function StudentCoursesPage() {
     if (!q) return courses;
     return courses.filter(
       (c) =>
-        c.title.toLowerCase().includes(q) ||
-        (c.description || "").toLowerCase().includes(q),
+        (c.title || "").toLowerCase().includes(q) ||
+        (c.description || "").toLowerCase().includes(q) ||
+        (c.instructor_name || "").toLowerCase().includes(q),
     );
   }, [courses, query]);
 
   if (loading) {
     return (
       <main className={styles.loadingPage}>
-        <span className={styles.spinner} />
-        <p>Loading courses…</p>
+        <div className={styles.container}>
+          <div className={styles.skeletonHeader}>
+            <span />
+            <span />
+          </div>
+          <div className={styles.grid}>
+            {[0, 1, 2].map((item) => (
+              <div
+                className={styles.skeletonCard}
+                key={item}
+                aria-hidden="true"
+              >
+                <div className={styles.skeletonThumb} />
+                <div className={styles.skeletonBody}>
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </main>
     );
   }
@@ -128,7 +149,7 @@ export default function StudentCoursesPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.topbar}>
+      {/* <header className={styles.topbar}>
         <Link href="/" className={styles.brand}>
           <div className={styles.logoMark}>P</div>
           <div>
@@ -150,7 +171,7 @@ export default function StudentCoursesPage() {
             <LogOut size={16} /> Sign out
           </button>
         </div>
-      </header>
+      </header> */}
 
       <div className={styles.container}>
         <div className={styles.pageHeader}>
@@ -168,16 +189,39 @@ export default function StudentCoursesPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
+            {query && (
+              <button
+                type="button"
+                className={styles.searchClear}
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+              >
+                <X size={15} />
+              </button>
+            )}
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {courses.length === 0 ? (
           <div className={styles.emptyState}>
             <BookOpen size={32} />
             <h2>No courses yet</h2>
             <p>
               When your instructor publishes a course, it will show up here.
             </p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className={styles.emptyState}>
+            <Search size={32} />
+            <h2>No matching courses</h2>
+            <p>No courses match &quot;{query.trim()}&quot;.</p>
+            <button
+              type="button"
+              className={styles.ghostBtn}
+              onClick={() => setQuery("")}
+            >
+              Clear search
+            </button>
           </div>
         ) : (
           <div className={styles.grid}>
@@ -244,6 +288,15 @@ export default function StudentCoursesPage() {
 function ViewCourseModal({ c, onClose }) {
   const urls = Array.isArray(c.content_urls) ? c.content_urls : [];
 
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [onClose]);
+
   return (
     <motion.div
       className={styles.modalBackdrop}
@@ -254,6 +307,9 @@ function ViewCourseModal({ c, onClose }) {
     >
       <motion.div
         className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="course-modal-title"
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -265,7 +321,7 @@ function ViewCourseModal({ c, onClose }) {
             <span className={styles.classTag}>
               <School size={12} /> {c.class_name}
             </span>
-            <h2>{c.title}</h2>
+            <h2 id="course-modal-title">{c.title}</h2>
           </div>
           <button
             className={styles.closeBtn}
@@ -322,6 +378,14 @@ function ViewCourseModal({ c, onClose }) {
                         className={styles.viewFileLink}
                       >
                         Open <ExternalLink size={12} />
+                      </a>
+                      <a
+                        href={url}
+                        download
+                        className={styles.viewFileLink}
+                        aria-label={`Download ${name}`}
+                      >
+                        Download <Download size={12} />
                       </a>
                     </li>
                   );

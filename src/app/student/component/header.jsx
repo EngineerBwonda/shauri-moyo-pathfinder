@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, Bell } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "../../supabase/client";
 import styles from "./styles/header.module.css";
 
@@ -70,10 +71,14 @@ export default function Header() {
       </div>
 
       <div className={styles.headerRight}>
-        <button className={styles.notificationBtn}>
+        <Link
+          href="/student/announcement"
+          className={styles.notificationBtn}
+          aria-label="View announcements"
+        >
           <Bell size={20} />
-          <span className={styles.notificationBadge}></span>
-        </button>
+          <span className={styles.notificationBadge} aria-hidden="true" />
+        </Link>
         <div className={styles.userProfile}>
           <div className={styles.userAvatar} aria-hidden="true">
             {initials}

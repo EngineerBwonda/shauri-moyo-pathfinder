@@ -342,6 +342,10 @@
     gap: 10px;
   }
 
+  .sectionHeaderWithAction > .viewAllBtn {
+    margin-left: auto;
+  }
+
   .sectionTitle {
     font-size: 18px;
   }

@@ -1,12 +1,12 @@
 :root {
-  --primary-dark: #154632;
-  --primary-green: #1e6a4b;
-  --primary-light: #e8f2ee;
+  --primary-dark: #245b38;
+  --primary-green: #245b38;
+  --primary-light: #eef6f0;
   --accent-gold: #cba155;
-  --bg-color: #f7f9f8;
-  --text-dark: #333333;
+  --bg-color: #f7f8f6;
+  --text-dark: #17251c;
   --text-muted: #777777;
-  --border-color: #e2e8e4;
+  --border-color: #e6ece8;
 }
 
 body {
@@ -19,6 +19,13 @@ body {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #245b38;
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {

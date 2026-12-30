@@ -2,11 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  LogOut,
-  ArrowLeft,
   AlertCircle,
   User,
   School,
@@ -151,36 +148,6 @@ export default function StudentEventsPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.topbar}>
-        <Link href="/" className={styles.brand}>
-          <div className={styles.logoMark}>P</div>
-          <div>
-            <strong>PATHFINDER</strong>
-            <span>CLUB MANAGEMENT</span>
-          </div>
-        </Link>
-        <div className={styles.topActions}>
-          <Link href="/student/courses" className={styles.ghostBtn}>
-            <BookOpen size={16} /> Courses
-          </Link>
-          <Link href="/student/resources" className={styles.ghostBtn}>
-            <FileText size={16} /> Resources
-          </Link>
-          <Link href="/student/lessons" className={styles.ghostBtn}>
-            <GraduationCap size={16} /> Lessons
-          </Link>
-          <Link href="/home/profile" className={styles.ghostBtn}>
-            <User size={16} /> Profile
-          </Link>
-          <Link href="/home" className={styles.ghostBtn}>
-            <ArrowLeft size={16} /> Home
-          </Link>
-          <button className={styles.ghostBtn} onClick={handleSignOut}>
-            <LogOut size={16} /> Sign out
-          </button>
-        </div>
-      </header>
-
       <div className={styles.container}>
         <div className={styles.pageHeader}>
           <div>

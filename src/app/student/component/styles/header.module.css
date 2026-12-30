@@ -38,6 +38,7 @@
   color: var(--text-muted);
   display: flex;
   align-items: center;
+  text-decoration: none;
 }
 .notificationBadge {
   position: absolute;

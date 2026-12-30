@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -118,13 +118,12 @@ export default function LeftColumn() {
       }
       setEventsLoading(false);
 
-      const { data: classAssignments, error: assignmentsError } =
-        await supabase
-          .from("view_registration_assignments")
-          .select("*")
-          .eq("registration_id", registration.id)
-          .order("due_at", { ascending: true })
-          .order("created_at", { ascending: false });
+      const { data: classAssignments, error: assignmentsError } = await supabase
+        .from("view_registration_assignments")
+        .select("*")
+        .eq("registration_id", registration.id)
+        .order("due_at", { ascending: true })
+        .order("created_at", { ascending: false });
 
       if (!active) return;
 
@@ -205,7 +204,9 @@ export default function LeftColumn() {
       </div>
 
       <section className={styles.eventsSection}>
-        <div className={styles.sectionHeader}>
+        <div
+          className={`${styles.sectionHeader} ${styles.sectionHeaderWithAction}`}
+        >
           <div>
             <h2 className={styles.sectionTitle}>Upcoming Events</h2>
             <p className={styles.sectionSubtitle}>
@@ -297,11 +298,13 @@ export default function LeftColumn() {
         )}
       </section>
 
-      <div className={styles.sectionHeader}>
+      <div
+        className={`${styles.sectionHeader} ${styles.sectionHeaderWithAction}`}
+      >
         <div>
           <h2 className={styles.sectionTitle}>My Courses</h2>
           <p className={styles.sectionSubtitle}>
-            Select a course to view its learning materials.
+            Select a view learning materials.
           </p>
         </div>
         <Link href="/componentc/pages/mycourses" className={styles.viewAllBtn}>
@@ -319,10 +322,7 @@ export default function LeftColumn() {
               Stay on track with your deadlines.
             </p>
           </div>
-          <Link
-            href="/student/assignment"
-            className={styles.viewAllBtn}
-          >
+          <Link href="/student/assignment" className={styles.viewAllBtn}>
             View all <ChevronRight size={14} />
           </Link>
         </div>

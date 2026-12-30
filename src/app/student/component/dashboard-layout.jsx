@@ -7,6 +7,7 @@ export default function DashboardLayout({
   header,
   leftColumn,
   rightColumn,
+  hideRightColumn = false,
 }) {
   return (
     <div className={styles.layout}>
@@ -14,7 +15,11 @@ export default function DashboardLayout({
 
       <main className={styles.mainWrapper}>
         {header}
-        <div className={styles.contentGrid}>
+        <div
+          className={`${styles.contentGrid} ${
+            hideRightColumn ? styles.contentGridWide : ""
+          }`}
+        >
           {leftColumn}
           {rightColumn}
         </div>

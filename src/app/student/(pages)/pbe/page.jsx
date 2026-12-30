@@ -317,6 +317,15 @@ export default function StudentPbePage() {
               timeLeft={timeLeft}
               timeLimit={selectedSet?.time_limit_secs ?? null}
               answers={answers}
+              onBack={() => {
+                setStage("sets");
+                setSelectedSet(null);
+                setQuestions([]);
+                setIndex(0);
+                setSelected(null);
+                setAnswers([]);
+                setTimeLeft(0);
+              }}
               onAnswer={handleAnswer}
               onNext={next}
             />
@@ -500,6 +509,7 @@ function GameScreen({
   timeLeft,
   timeLimit,
   answers,
+  onBack,
   onAnswer,
   onNext,
 }) {
@@ -518,6 +528,13 @@ function GameScreen({
       transition={{ duration: 0.25 }}
     >
       <div className={styles.hud}>
+        <button
+          type="button"
+          className={styles.backLink}
+          onClick={onBack}
+        >
+          <ArrowLeft size={14} /> Back to sets
+        </button>
         <span className={styles.hudChip}>
           <BrainCircuit size={14} /> Question {index + 1} / {total}
         </span>
