@@ -186,7 +186,7 @@ export default function InstructorPbePage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.topbar}>
+      {/* <header className={styles.topbar}>
         <Link href="/" className={styles.brand}>
           <div className={styles.logoMark}>P</div>
           <div>
@@ -208,7 +208,7 @@ export default function InstructorPbePage() {
             <LogOut size={16} /> Sign out
           </button>
         </div>
-      </header>
+      </header> */}
 
       <div className={styles.container}>
         <div className={styles.pageHeader}>
@@ -693,7 +693,7 @@ function QuestionManager({
 
   return (
     <main className={styles.page}>
-      <header className={styles.topbar}>
+      {/* <header className={styles.topbar}>
         <Link href="/" className={styles.brand}>
           <div className={styles.logoMark}>P</div>
           <div>
@@ -706,7 +706,7 @@ function QuestionManager({
             <ChevronLeft size={16} /> Back to sets
           </button>
         </div>
-      </header>
+      </header> */}
 
       <div className={styles.container}>
         <div className={styles.pageHeader}>
@@ -935,14 +935,12 @@ function QuestionFormModal({
           return;
         }
       } else {
-        const { error: insErr } = await supabase
-          .from("pbe_questions")
-          .insert({
-            ...payload,
-            set_id: setId,
-            created_by: auth.user.id,
-            position: nextPosition,
-          });
+        const { error: insErr } = await supabase.from("pbe_questions").insert({
+          ...payload,
+          set_id: setId,
+          created_by: auth.user.id,
+          position: nextPosition,
+        });
         if (insErr) {
           setErr(insErr.message);
           setSaving(false);

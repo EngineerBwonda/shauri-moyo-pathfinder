@@ -181,7 +181,7 @@ export default function InstructorMembersPage() {
   return (
     <main className={styles.page}>
       {/* TOPBAR */}
-      <header className={styles.topbar}>
+      {/* <header className={styles.topbar}>
         <Link href="/" className={styles.brand}>
           <div className={styles.logoMark}>P</div>
           <div>
@@ -205,7 +205,7 @@ export default function InstructorMembersPage() {
             <LogOut size={16} /> Sign out
           </button>
         </div>
-      </header>
+      </header> */}
 
       <div className={styles.container}>
         {/* HEADER */}

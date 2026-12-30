@@ -62,29 +62,25 @@ export default function InstructorAssignmentsPage() {
 
         if (!inst && auth.user.user_metadata?.role === "instructor") {
           const metadata = auth.user.user_metadata || {};
-          const { data: createdInstructor, error: createError } =
-            await supabase
-              .from("instructors")
-              .upsert(
-                {
-                  user_id: auth.user.id,
-                  full_name:
-                    metadata.full_name ||
-                    auth.user.email?.split("@")[0] ||
-                    "Instructor",
-                  gender: metadata.gender || null,
-                  contact: metadata.contact || null,
-                },
-                { onConflict: "user_id" },
-              )
-              .select("id, full_name")
-              .single();
+          const { data: createdInstructor, error: createError } = await supabase
+            .from("instructors")
+            .upsert(
+              {
+                user_id: auth.user.id,
+                full_name:
+                  metadata.full_name ||
+                  auth.user.email?.split("@")[0] ||
+                  "Instructor",
+                gender: metadata.gender || null,
+                contact: metadata.contact || null,
+              },
+              { onConflict: "user_id" },
+            )
+            .select("id, full_name")
+            .single();
 
           if (createError) {
-            console.error(
-              "Unable to create instructor profile:",
-              createError,
-            );
+            console.error("Unable to create instructor profile:", createError);
           } else {
             inst = createdInstructor;
           }
@@ -178,7 +174,7 @@ export default function InstructorAssignmentsPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.topbar}>
+      {/* <header className={styles.topbar}>
         <Link href="/" className={styles.brand}>
           <div className={styles.logoMark}>P</div>
           <div>
@@ -199,7 +195,7 @@ export default function InstructorAssignmentsPage() {
             <LogOut size={16} /> Sign out
           </button>
         </div>
-      </header>
+      </header> */}
 
       <div className={styles.container}>
         <div className={styles.pageHeader}>

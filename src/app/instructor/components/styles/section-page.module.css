@@ -76,15 +76,26 @@
 
 .courseGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .courseCard {
   padding: 20px;
   border: 1px solid var(--inst-border);
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fff;
+  box-shadow: 0 3px 12px rgba(23, 37, 28, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.courseCard:hover {
+  border-color: #c9dccf;
+  box-shadow: 0 8px 22px rgba(23, 37, 28, 0.08);
+  transform: translateY(-2px);
 }
 
 .courseCard h2 {
@@ -122,13 +133,24 @@
   font-size: 12px;
 }
 
+@media (max-width: 900px) {
+  .courseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
   .title {
     font-size: 24px;
   }
 
   .courseGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .courseCard {
+    padding: 16px;
   }
 
   .table th,

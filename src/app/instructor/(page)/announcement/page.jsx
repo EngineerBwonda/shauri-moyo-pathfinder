@@ -145,7 +145,7 @@ export default function InstructorAnnouncementsPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.topbar}>
+      {/* <header className={styles.topbar}>
         <Link href="/" className={styles.brand}>
           <div className={styles.logoMark}>P</div>
           <div>
@@ -170,7 +170,7 @@ export default function InstructorAnnouncementsPage() {
             <LogOut size={16} /> Sign out
           </button>
         </div>
-      </header>
+      </header> */}
 
       <div className={styles.container}>
         <div className={styles.pageHeader}>

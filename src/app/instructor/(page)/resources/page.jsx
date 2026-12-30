@@ -193,7 +193,7 @@ export default function InstructorResourcesPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.topbar}>
+      {/* <header className={styles.topbar}>
         <Link href="/" className={styles.brand}>
           <div className={styles.logoMark}>P</div>
           <div>
@@ -209,7 +209,7 @@ export default function InstructorResourcesPage() {
             <LogOut size={16} /> Sign out
           </button>
         </div>
-      </header>
+      </header> */}
 
       <div className={styles.container}>
         <div className={styles.pageHeader}>
@@ -281,9 +281,7 @@ export default function InstructorResourcesPage() {
                     {r.thumbnail_url ? (
                       <img src={r.thumbnail_url} alt="" />
                     ) : (
-                      <div className={styles.cardThumbFallback}>
-                        {icon}
-                      </div>
+                      <div className={styles.cardThumbFallback}>{icon}</div>
                     )}
                   </div>
 
@@ -812,9 +810,7 @@ function ResourceFormModal({
                 {previewThumb ? (
                   <img src={previewThumb} alt="" />
                 ) : (
-                  <div className={styles.cardThumbFallback}>
-                    {previewIcon}
-                  </div>
+                  <div className={styles.cardThumbFallback}>{previewIcon}</div>
                 )}
               </div>
               <div className={styles.cardBody}>

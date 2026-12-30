@@ -2,6 +2,7 @@
   max-width: 900px;
   margin: 0 auto;
   color: #17251c;
+  background: #f7f8f6;
 }
 
 .header {
@@ -10,7 +11,7 @@
 
 .eyebrow {
   margin: 0 0 6px;
-  color: #1e6a4b;
+  color: #245b38;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -30,10 +31,19 @@
 .profileCard,
 .details {
   padding: 24px;
-  border: 1px solid #e2e8e4;
-  border-radius: 14px;
+  border: 1px solid #e6ece8;
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 8px 24px rgb(23 37 28 / 5%);
+  box-shadow: 0 3px 12px rgb(23 37 28 / 4%);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profileCard:hover,
+.details:hover {
+  border-color: #c9dccf;
+  box-shadow: 0 8px 22px rgb(23 37 28 / 8%);
 }
 
 .profileCard {
@@ -50,10 +60,16 @@
   flex: 0 0 58px;
   place-items: center;
   border-radius: 50%;
-  background: #e8f2ee;
-  color: #1e6a4b;
+  background: #eef6f0;
+  color: #245b38;
   font-size: 18px;
   font-weight: 800;
+}
+
+.profileCard:focus-within,
+.details:focus-within {
+  border-color: #347a4c;
+  box-shadow: 0 0 0 2px #eef6f0;
 }
 
 .profileCard h2,

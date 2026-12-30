@@ -36,7 +36,7 @@ const extraLinks = [
     label: "Bible Experience",
     icon: BrainCircuit,
   },
-  { href: "/instructor/resourcesp", label: "Library", icon: Folder },
+  { href: "/instructor/resources", label: "Library", icon: Folder },
   {
     href: "/instructor/announcement",
     label: "Announcements",

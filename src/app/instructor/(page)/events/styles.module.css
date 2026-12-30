@@ -256,7 +256,7 @@
 /* GRID + CARD */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .card {
@@ -299,6 +299,7 @@
 }
 .cardBody {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 8px;
   padding: 14px 16px 16px;
@@ -381,7 +382,7 @@
 .cardActions {
   display: flex;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1px dashed #eef2ef;
   flex-wrap: wrap;
@@ -723,18 +724,25 @@
 }
 
 /* RESPONSIVE */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 720px) {
   .topbar {
     padding: 14px 18px;
   }
   .container {
-    padding: 22px 16px 48px;
+    padding: 22px 8px 48px;
   }
   .pageHeader h1 {
     font-size: 22px;
   }
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
   .modal {
     padding: 18px;
