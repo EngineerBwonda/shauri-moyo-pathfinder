@@ -405,6 +405,11 @@
 .modal {
   width: 100%;
   max-width: 720px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: #fff;
   border-radius: 16px;
   padding: 22px;
@@ -763,7 +768,11 @@
     gap: 12px;
   }
   .modal {
-    padding: 18px;
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+  }
+  .modalBackdrop {
+    padding: 12px;
   }
   .searchBox input {
     width: 100%;

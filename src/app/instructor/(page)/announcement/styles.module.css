@@ -367,6 +367,11 @@
 .modal {
   width: 100%;
   max-width: 680px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: #fff;
   border-radius: 16px;
   padding: 22px;
@@ -541,6 +546,13 @@
   }
   .container {
     padding: 22px 8px 48px;
+  }
+  .modal {
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+  }
+  .modalBackdrop {
+    padding: 12px;
   }
   .pageHeader h1 {
     font-size: 22px;
